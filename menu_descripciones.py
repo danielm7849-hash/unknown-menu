@@ -147,7 +147,7 @@ COMANDOS = [
      "desc": "Trabajas y ganas Momentum, la moneda de Unknown. El trabajo sale al azar: los básicos pagan poco "
              "y los raros pagan mucho, y a veces hay mal día (ganas la mitad) o propina (ganas extra). "
              "Puedes trabajar una vez cada hora. Cada mensaje y cada trabajo te dan experiencia: cuanto "
-             "más nivel tienes, más fácil te salen los trabajos que mejor pagan. Todo es por chat: cada "
+             "más nivel tienes, más fácil te salen los trabajos que mejor pagan. Cada vez que trabajas, el banco del chat también gana. Todo es por chat: cada "
              "grupo tiene sus propias monedas y niveles.",
      "usos": [uso("work", "Trabajas y ganas Momentum. Muestra tu saldo y tu nivel."),
               uso("chamba", "Es lo mismo, con otro nombre.")]},
@@ -157,6 +157,26 @@ COMANDOS = [
              "El día cambia a las 12:00 AM hora de Colombia. Si dejas pasar un día, la racha vuelve a empezar. "
              "La racha es por chat.",
      "usos": [uso("daily", "Cobras tu bono del día y ves tu racha.")]},
+    {"name": "dar", "aliases": ["transferir", "enviar"], "category": E, "args": "@usuario <cantidad>", "nota": "5% de impuesto",
+     "desc": "Le das Momentum a alguien del chat. El banco se queda con un 5% de impuesto y la otra persona recibe el resto. "
+             "Mínimo 10 Momentum y hasta 5.000 por día. No puedes darte a ti mismo ni dar si tienes una deuda vencida.",
+     "usos": [uso("dar", "Le das 500 Momentum a esa persona.", "@usuario 500")]},
+    {"name": "banco", "aliases": [], "category": E, "args": "", "nota": "por chat",
+     "desc": "Muestra el banco de este chat: cuánto dinero tiene y cuánto puedes pedir prestado. Cada chat tiene su banco, que empieza "
+             "con 5.000 Momentum y crece con el impuesto de .dar, un 5% extra cada vez que alguien cobra .work o .daily, y los "
+             "intereses. Los préstamos abren a los 3 días de que el bot entró al chat.",
+     "usos": [uso("banco", "Ves el banco y cuánto puedes pedir.")]},
+    {"name": "prestamo", "aliases": ["prestar"], "category": E, "args": "<cantidad>", "nota": "interés 10%",
+     "desc": "Pides Momentum prestados al banco. Puedes pedir hasta tu nivel x 300 (máximo 5.000), un préstamo a la vez. "
+             "Devuelves lo prestado más 10% de interés en 3 días. Si te pasas del plazo, la mitad de lo que ganes con .work y "
+             ".daily va a la deuda hasta pagarla. El banco siempre se queda con una reserva y no presta de ahí.",
+     "usos": [uso("prestamo", "Pides 1.000 Momentum al banco.", "1000")]},
+    {"name": "deuda", "aliases": ["deudas"], "category": E, "args": "", "nota": "tu préstamo",
+     "desc": "Muestra tu deuda con el banco, cuánto debes y cuánto tiempo te queda para pagarla.",
+     "usos": [uso("deuda", "Ves tu deuda y su plazo.")]},
+    {"name": "abonar", "aliases": ["abono"], "category": E, "args": "<cantidad | todo>", "nota": "paga tu deuda",
+     "desc": "Pagas tu deuda con el banco, completa o por partes. Con 'todo' la pagas entera. Al terminar de pagar puedes pedir otro préstamo.",
+     "usos": [uso("abonar", "Pagas 500 de tu deuda.", "500"), uso("abonar", "Pagas toda la deuda.", "todo")]},
     {"name": "saldo", "aliases": ["balance", "bal", "cartera", "billetera"], "category": E, "args": "[@usuario]", "nota": "con tarjeta",
      "desc": "Te manda tu tarjeta con tu foto, tus Momentum, tu nivel y tu barra de experiencia. "
              "La tarjeta sale con el estilo que tengas puesto. Con @usuario ves la de otra persona. "

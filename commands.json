@@ -374,7 +374,7 @@
       "category": "economia",
       "args": "",
       "nota": "cada 1 hora",
-      "desc": "Trabajas y ganas Momentum, la moneda de Unknown. El trabajo sale al azar: los básicos pagan poco y los raros pagan mucho, y a veces hay mal día (ganas la mitad) o propina (ganas extra). Puedes trabajar una vez cada hora. Cada mensaje y cada trabajo te dan experiencia: cuanto más nivel tienes, más fácil te salen los trabajos que mejor pagan. Todo es por chat: cada grupo tiene sus propias monedas y niveles.",
+      "desc": "Trabajas y ganas Momentum, la moneda de Unknown. El trabajo sale al azar: los básicos pagan poco y los raros pagan mucho, y a veces hay mal día (ganas la mitad) o propina (ganas extra). Puedes trabajar una vez cada hora. Cada mensaje y cada trabajo te dan experiencia: cuanto más nivel tienes, más fácil te salen los trabajos que mejor pagan. Cada vez que trabajas, el banco del chat también gana. Todo es por chat: cada grupo tiene sus propias monedas y niveles.",
       "usos": [
         {
           "c": "work",
@@ -401,6 +401,93 @@
         {
           "c": "daily",
           "t": "Cobras tu bono del día y ves tu racha."
+        }
+      ]
+    },
+    {
+      "name": "dar",
+      "aliases": [
+        "transferir",
+        "enviar"
+      ],
+      "category": "economia",
+      "args": "@usuario <cantidad>",
+      "nota": "5% de impuesto",
+      "desc": "Le das Momentum a alguien del chat. El banco se queda con un 5% de impuesto y la otra persona recibe el resto. Mínimo 10 Momentum y hasta 5.000 por día. No puedes darte a ti mismo ni dar si tienes una deuda vencida.",
+      "usos": [
+        {
+          "c": "dar",
+          "t": "Le das 500 Momentum a esa persona.",
+          "a": "@usuario 500"
+        }
+      ]
+    },
+    {
+      "name": "banco",
+      "aliases": [],
+      "category": "economia",
+      "args": "",
+      "nota": "por chat",
+      "desc": "Muestra el banco de este chat: cuánto dinero tiene y cuánto puedes pedir prestado. Cada chat tiene su banco, que empieza con 5.000 Momentum y crece con el impuesto de .dar, un 5% extra cada vez que alguien cobra .work o .daily, y los intereses. Los préstamos abren a los 3 días de que el bot entró al chat.",
+      "usos": [
+        {
+          "c": "banco",
+          "t": "Ves el banco y cuánto puedes pedir."
+        }
+      ]
+    },
+    {
+      "name": "prestamo",
+      "aliases": [
+        "prestar"
+      ],
+      "category": "economia",
+      "args": "<cantidad>",
+      "nota": "interés 10%",
+      "desc": "Pides Momentum prestados al banco. Puedes pedir hasta tu nivel x 300 (máximo 5.000), un préstamo a la vez. Devuelves lo prestado más 10% de interés en 3 días. Si te pasas del plazo, la mitad de lo que ganes con .work y .daily va a la deuda hasta pagarla. El banco siempre se queda con una reserva y no presta de ahí.",
+      "usos": [
+        {
+          "c": "prestamo",
+          "t": "Pides 1.000 Momentum al banco.",
+          "a": "1000"
+        }
+      ]
+    },
+    {
+      "name": "deuda",
+      "aliases": [
+        "deudas"
+      ],
+      "category": "economia",
+      "args": "",
+      "nota": "tu préstamo",
+      "desc": "Muestra tu deuda con el banco, cuánto debes y cuánto tiempo te queda para pagarla.",
+      "usos": [
+        {
+          "c": "deuda",
+          "t": "Ves tu deuda y su plazo."
+        }
+      ]
+    },
+    {
+      "name": "abonar",
+      "aliases": [
+        "abono"
+      ],
+      "category": "economia",
+      "args": "<cantidad | todo>",
+      "nota": "paga tu deuda",
+      "desc": "Pagas tu deuda con el banco, completa o por partes. Con 'todo' la pagas entera. Al terminar de pagar puedes pedir otro préstamo.",
+      "usos": [
+        {
+          "c": "abonar",
+          "t": "Pagas 500 de tu deuda.",
+          "a": "500"
+        },
+        {
+          "c": "abonar",
+          "t": "Pagas toda la deuda.",
+          "a": "todo"
         }
       ]
     },
