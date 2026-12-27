@@ -151,6 +151,12 @@ COMANDOS = [
              "grupo tiene sus propias monedas y niveles.",
      "usos": [uso("work", "Trabajas y ganas Momentum. Muestra tu saldo y tu nivel."),
               uso("chamba", "Es lo mismo, con otro nombre.")]},
+    {"name": "daily", "aliases": ["diario", "bono", "cobrar"], "category": E, "args": "", "nota": "1 vez al día",
+     "desc": "Cobras tu bono del día en Momentum y experiencia. Si entras varios días seguidos, tu racha sube y el bono crece "
+             "hasta el día 30; la racha sigue contando sin límite y da premios extra a los 7, 14, 30 días y más. "
+             "El día cambia a las 12:00 AM hora de Colombia. Si dejas pasar un día, la racha vuelve a empezar. "
+             "La racha es por chat.",
+     "usos": [uso("daily", "Cobras tu bono del día y ves tu racha.")]},
     {"name": "saldo", "aliases": ["balance", "bal", "cartera", "billetera"], "category": E, "args": "[@usuario]", "nota": "con tarjeta",
      "desc": "Te manda tu tarjeta con tu foto, tus Momentum, tu nivel y tu barra de experiencia. "
              "La tarjeta sale con el estilo que tengas puesto. Con @usuario ves la de otra persona. "

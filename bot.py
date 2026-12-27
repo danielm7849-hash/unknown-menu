@@ -207,7 +207,8 @@ cmd_pareja = _mat(matrimonio.pareja, "pareja")
 
 _saldo, _tienda, _comprar, _estilo = (_cta(tienda.saldo, "saldo"), _cta(tienda.tienda, "tienda"),
                                       _cta(tienda.comprar, "comprar"), _cta(tienda.estilo, "estilo"))
-COMMANDS = {"saldo": _saldo, "balance": _saldo, "bal": _saldo, "cartera": _saldo, "billetera": _saldo,
+_daily = _cta(economia.daily, "daily")
+COMMANDS = {"daily": _daily, "diario": _daily, "bono": _daily, "cobrar": _daily, "saldo": _saldo, "balance": _saldo, "bal": _saldo, "cartera": _saldo, "billetera": _saldo,
             "tienda": _tienda, "shop": _tienda, "store": _tienda,
             "comprar": _comprar, "compra": _comprar, "buy": _comprar,
             "estilo": _estilo, "estilos": _estilo, "style": _estilo,
@@ -221,7 +222,7 @@ COMMANDS = {"saldo": _saldo, "balance": _saldo, "bal": _saldo, "cartera": _saldo
             "despedida": partial(cmd_aviso, "despedida"), "bye": partial(cmd_aviso, "despedida")}
 # emoji que el bot le pone al mensaje del comando apenas lo lee
 AFK_NOMBRES = {"afk", "ausente", "brb"}
-EMOJI = {"saldo": "💰", "balance": "💰", "bal": "💰", "cartera": "💰", "billetera": "💰", "tienda": "🛍️", "shop": "🛍️", "store": "🛍️",
+EMOJI = {"daily": "🎁", "diario": "🎁", "bono": "🎁", "cobrar": "🎁", "saldo": "💰", "balance": "💰", "bal": "💰", "cartera": "💰", "billetera": "💰", "tienda": "🛍️", "shop": "🛍️", "store": "🛍️",
          "comprar": "🛍️", "compra": "🛍️", "buy": "🛍️", "estilo": "🎴", "estilos": "🎴", "style": "🎴",
          "marry": "💍", "matrimonio": "💍", "casar": "💍", "si": "💍", "acepto": "💍", "aceptar": "💍",
          "no": "💔", "rechazo": "💔", "rechazar": "💔", "divorcio": "💔", "divorce": "💔", "pareja": "💍", "conyuge": "💍",
