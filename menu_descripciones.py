@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""Reescribe TODAS las descripciones del menú para que coincidan con el bot actual,
+ordena categorías y comandos, y publica. Se puede correr más de una vez.
+Los alias que ya estén en commands.json se respetan (tienen que coincidir con los del bot)."""
+import json
+import subprocess
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+QUITAR = {"si", "no"}   # respuestas de .marry: funcionan en el bot pero no van en el menú
+CARPETA = Path.home() / "axus-menu"
+FILE = CARPETA / "commands.json"
+
+CATEGORIAS = [
+    ("utilidad", "Utilidad"),
+    ("grupo", "Grupo"),
+    ("diversion", "Diversión"),
+    ("economia", "Economía"),
+    ("instagram", "Instagram"),
+    ("reacciones", "Reacciones"),
+]
+
+U = "utilidad"
+G = "grupo"
+D = "diversion"
+R = "reacciones"
+E = "economia"
+I = "instagram"
+
+
+def uso(c, t, a=None):
+    d = {"c": c, "t": t}
+    if a:
+        d["a"] = a
+    return d
+
+
+def reaccion(name, al, args, nota, desc, usos):
+    return {"name": name, "aliases": al, "category": R, "args": args, "nota": nota, "desc": desc, "usos": usos}
+
+
+def directa(name, al, que, cuenta, self_ok=False):
+    s = "Contigo mismo también sale, con humor." if self_ok else "No sirve contigo mismo."
+    return reaccion(name, al, "@usuario", "con GIF",
+                    f"{que} a alguien del chat, con GIF. No muestra contador, pero se anota para el .top. {s}",
+                    [uso(name, f"{que} a esa persona.", "@usuario")])
+
+
+def opcional(name, al, que, cuenta_con, cuenta_solo):
+    return reaccion(name, al, "[@usuario]", "con GIF",
+                    f"{que}, solo o con alguien del chat, con GIF. No muestra contador, pero se anota para el .top.",
+                    [uso(name, "Lo haces tú solo."), uso(name, "Lo haces con esa persona.", "@usuario")])
+
+
+COMANDOS = [
+    # ── Utilidad ──
+    {"name": "menu", "aliases": ["help", "ayuda"], "category": U, "args": "", "nota": "",
+     "desc": "Manda el enlace a este menú con todos los comandos.",
+     "usos": [uso("menu", "El bot responde con el enlace.")]},
+    {"name": "ping", "aliases": [], "category": U, "args": "", "nota": "con tarjeta",
+     "desc": "Mide qué tan rápido responde el bot y manda una tarjeta con su estado: latencia, tiempo "
+             "encendido y tiempos de proceso.",
+     "usos": [uso("ping", "Manda la tarjeta de estado.")]},
+    {"name": "avatar", "aliases": ["foto", "pfp"], "category": U, "args": "[@usuario]", "nota": "en HD",
+     "desc": "Manda la foto de perfil de alguien del chat en buena calidad, para guardarla. Sin @ manda la "
+             "tuya. También funciona con el bot.",
+     "usos": [uso("avatar", "Tu foto de perfil."), uso("avatar", "La foto de esa persona.", "@usuario")]},
+    {"name": "afk", "aliases": ["ausente", "brb"], "category": U, "args": "[razón]", "nota": "se quita solo",
+     "desc": "Avisas que no estás. Si alguien te menciona con tu @, el bot le dice desde hace cuánto estás "
+             "AFK y tu razón. Cuando vuelves a escribir, el bot avisa que regresaste y se quita solo. "
+             "Funciona por chat.",
+     "usos": [uso("afk", "Te pones AFK sin razón."), uso("afk", "Te pones AFK con una razón.", "estoy en clase")]},
+    {"name": "sticker", "aliases": ["stiker"], "category": U, "args": "[@usuario]", "nota": "sin fondo",
+     "desc": "Convierte una foto en un sticker de Instagram sin fondo: Instagram recorta a la persona o el objeto y quita todo lo demás. "
+             "Usa la última foto del chat (de los últimos 30 minutos) o la foto de perfil de @usuario si lo mencionas. "
+             "Llega como sticker de verdad, no como foto. Si Instagram no deja mandarlo como sticker, llega como imagen.",
+     "usos": [uso("sticker", "Convierte la última foto del chat en sticker sin fondo."),
+              uso("sticker", "Hace el sticker con la foto de perfil de esa persona.", "@usuario")]},
+
+    # ── Grupo ──
+    {"name": "top", "aliases": ["ranking"], "category": G, "args": "<tema>", "nota": "tarjeta con fotos",
+     "desc": "Arma un Top 10 del grupo como imagen, con las fotos de perfil. Si escribes un tema con datos reales "
+             "(mensajes, abrazos, besos, golpes, mordidas, mimos, risas, llantos, bailes, muertes o ruleta), el top sale "
+             "de lo que de verdad pasó en el chat. Si escribes cualquier otra cosa, el bot elige personas al azar. "
+             "Ejemplo: \".top los más guapos\" te da un top al azar con ese título. Cada vez la tarjeta cambia de color.",
+     "usos": [uso("top", "Top al azar con tu propio título.", "los más guapos"),
+              uso("top", "Quién más escribe en el chat.", "mensajes"),
+              uso("top", "Quién da más abrazos.", "abrazos"),
+              uso("top", "Quién recibe más abrazos.", "abrazos recibidos"),
+              uso("top", "A quién ha elegido más la ruleta.", "ruleta")]},
+    {"name": "bienvenida", "aliases": ["welcome"], "category": G, "args": "[opción]", "nota": "solo admins",
+     "desc": "Saluda automáticamente a quien entra al grupo. Viene apagada y se configura por grupo. "
+             "Solo los admins pueden cambiarla.",
+     "usos": [uso("bienvenida", "Muestra cómo está configurada."),
+              uso("bienvenida on", "La activa."),
+              uso("bienvenida off", "La apaga."),
+              uso("bienvenida mensaje", "Cambia el mensaje. Puedes usar {usuario}, {grupo} y {n} (cuántos hay en el grupo).", "tu texto"),
+              uso("bienvenida media", "Agrega una foto, GIF o video: mándalo al grupo y justo después escribe este comando."),
+              uso("bienvenida quitar", "Quita la foto, GIF o video."),
+              uso("bienvenida reset", "Vuelve al mensaje predeterminado."),
+              uso("bienvenida probar", "La muestra como saldría, sin esperar a que entre alguien.")]},
+    {"name": "despedida", "aliases": ["bye"], "category": G, "args": "[opción]", "nota": "solo admins",
+     "desc": "Se despide automáticamente de quien sale del grupo. Viene apagada y se configura por grupo. "
+             "Solo los admins pueden cambiarla.",
+     "usos": [uso("despedida", "Muestra cómo está configurada."),
+              uso("despedida on", "La activa."),
+              uso("despedida off", "La apaga."),
+              uso("despedida mensaje", "Cambia el mensaje. Puedes usar {usuario}, {grupo} y {n} (cuántos quedan en el grupo).", "tu texto"),
+              uso("despedida media", "Agrega una foto, GIF o video: mándalo al grupo y justo después escribe este comando."),
+              uso("despedida quitar", "Quita la foto, GIF o video."),
+              uso("despedida reset", "Vuelve al mensaje predeterminado."),
+              uso("despedida probar", "La muestra como saldría, sin esperar a que salga alguien.")]},
+
+    # ── Diversión ──
+    {"name": "ship", "aliases": ["shipeo"], "category": D, "args": "[@usuario] [@usuario]", "nota": "con tarjeta",
+     "desc": "Mide la compatibilidad entre dos personas con un porcentaje al azar y manda una tarjeta con sus "
+             "fotos de perfil, el nombre de la pareja y una frase. Con dos menciones junta a esas dos; con "
+             "una, a ti con esa persona; sin nada, a ti con alguien del chat. El porcentaje cambia cada vez "
+             "que lo repites.",
+     "usos": [uso("ship", "Tú con alguien del chat al azar."),
+              uso("ship", "Tú con esa persona.", "@usuario"),
+              uso("ship", "Esas dos personas.", "@usuario @usuario")]},
+    {"name": "ruleta", "aliases": ["roulette"], "category": D, "args": "[título] [@usuario @usuario]", "nota": "con tarjeta",
+     "desc": "Gira la ruleta y elige a alguien del chat al azar, con una tarjeta con su foto de perfil. "
+             "Puedes ponerle una razón que sale en la tarjeta (máximo 40 letras). Si mencionas a dos o más, elige solo entre "
+             "ellas. No repite a la misma persona seguido y cuenta cuántas veces ha salido cada una "
+             "(mira .top ruleta).",
+     "usos": [uso("ruleta", "Elige a cualquiera del chat."),
+              uso("ruleta", "Elige a alguien y la tarjeta lleva tu título.", "quién paga"),
+              uso("ruleta", "Elige solo entre las personas que menciones.", "@usuario @usuario @usuario")]},
+    {"name": "marry", "aliases": ["matrimonio", "casar"], "category": D, "args": "@usuario", "nota": "acta de matrimonio",
+     "desc": "Le propones matrimonio a alguien del chat. Esa persona tiene 5 minutos para responder .si (acepta) o "
+             ".no (rechaza). Si acepta, el bot manda un acta de matrimonio con las fotos de ambos, la fecha y el "
+             "número del acta. Cada persona puede tener una sola pareja por chat. Para terminar, .divorcio.",
+     "usos": [uso("marry", "Le propones matrimonio a esa persona.", "@usuario")]},
+    {"name": "divorcio", "aliases": ["divorce"], "category": D, "args": "", "nota": "termina tu matrimonio",
+     "desc": "Termina tu matrimonio en este chat. El bot avisa cuántos días duró. Después puedes volver a "
+             "casarte con quien quieras.",
+     "usos": [uso("divorcio", "Terminas tu matrimonio.")]},
+    {"name": "pareja", "aliases": ["conyuge"], "category": D, "args": "[@usuario]", "nota": "con acta",
+     "desc": "Muestra con quién estás casado en este chat, con el acta y cuántos días llevan juntos. Con una "
+             "mención, muestra la de esa persona.",
+     "usos": [uso("pareja", "Tu matrimonio."), uso("pareja", "El de esa persona.", "@usuario")]},
+
+    # ── Economía ──
+    {"name": "work", "aliases": ["trabajar", "chamba"], "category": E, "args": "", "nota": "cada 1 hora",
+     "desc": "Trabajas y ganas Momentum, la moneda de Unknown. El trabajo sale al azar: los básicos pagan poco "
+             "y los raros pagan mucho, y a veces hay mal día (ganas la mitad) o propina (ganas extra). "
+             "Puedes trabajar una vez cada hora. Cada mensaje y cada trabajo te dan experiencia: cuanto "
+             "más nivel tienes, más fácil te salen los trabajos que mejor pagan. Todo es por chat: cada "
+             "grupo tiene sus propias monedas y niveles.",
+     "usos": [uso("work", "Trabajas y ganas Momentum. Muestra tu saldo y tu nivel."),
+              uso("chamba", "Es lo mismo, con otro nombre.")]},
+    {"name": "saldo", "aliases": ["balance", "bal", "cartera", "billetera"], "category": E, "args": "[@usuario]", "nota": "con tarjeta",
+     "desc": "Te manda tu tarjeta con tu foto, tus Momentum, tu nivel y tu barra de experiencia. "
+             "La tarjeta sale con el estilo que tengas puesto. Con @usuario ves la de otra persona. "
+             "El saldo es por chat: cada grupo tiene el suyo.",
+     "usos": [uso("saldo", "Tu tarjeta de saldo."),
+              uso("saldo", "La tarjeta de esa persona.", "@usuario")]},
+    {"name": "tienda", "aliases": ["shop", "store"], "category": E, "args": "", "nota": "con imagen",
+     "desc": "Muestra la tienda de Unknown con todo lo que se puede comprar, cada cosa con su número y su precio. "
+             "Por ahora hay estilos para tu tarjeta de .saldo; pronto habrá decoración de perfil e ítems. "
+             "Con lo que compres aquí, usa .comprar.",
+     "usos": [uso("tienda", "Ves el catálogo con números y precios.")]},
+    {"name": "comprar", "aliases": ["compra", "buy"], "category": E, "args": "<número>", "nota": "con Momentum",
+     "desc": "Compra con tus Momentum lo que quieras de la tienda. Pones el número que aparece en .tienda. "
+             "Si no te alcanza, te dice cuánto te falta. Lo que compras es tuyo para siempre.",
+     "usos": [uso("comprar", "Compra el artículo con ese número de la tienda.", "3")]},
+    {"name": "estilo", "aliases": ["estilos", "style"], "category": E, "args": "[número]", "nota": "tarjeta de saldo",
+     "desc": "Elige con qué estilo se ve tu tarjeta de .saldo. Solo sirven los estilos que ya compraste "
+             "(el Predeterminado es gratis). Sin número te muestra cuáles tienes y cuál está activo. "
+             "Tu estilo te sigue a todos los grupos.",
+     "usos": [uso("estilo", "Ves tus estilos y el que tienes puesto."),
+              uso("estilo", "Pones ese estilo en tu tarjeta.", "2")]},
+
+    # ── Instagram (acciones en la cuenta del bot) ──
+    {"name": "nota", "aliases": ["note"], "category": I, "args": "<texto>", "nota": "60 letras",
+     "desc": "Pone una nota en la cuenta de Unknown, de máximo 60 letras. Dura 24 horas y reemplaza a la anterior. "
+             "Con música busca la canción y la pone en la nota. No acepta enlaces, @ ni insultos. "
+             "Tiene límites por persona y por día. Solo el dueño puede borrarla.",
+     "usos": [uso("nota", "Pone tu texto como nota.", "hoy me siento gótico"),
+              uso("nota musica", "Pone una nota con música. Escribe el nombre de la canción.", "believer"),
+              uso("nota borrar", "Quita la nota actual (solo el dueño).")]},
+    {"name": "historia", "aliases": ["story"], "category": I, "args": "[texto]", "nota": "con vista previa",
+     "desc": "Sube una historia a la cuenta de Unknown. Con texto, el bot crea una tarjeta con una letra y un fondo "
+             "elegantes y te la muestra antes de subir. Sin texto, usa la última foto que mandaste al chat "
+             "(de los últimos 15 minutos); las fotos las tiene que aprobar el dueño antes de salir. "
+             "Antes de subirla puedes cambiar el estilo y ponerle música. Tienes 5 minutos para terminarla.",
+     "usos": [uso("historia", "Crea una historia con tu texto y te muestra cómo queda.", "la noche guarda secretos"),
+              uso("historia", "Manda una foto al chat y luego escribe esto: la prepara para revisión.")]},
+    {"name": "fondo", "aliases": [], "category": I, "args": "[1-6]", "nota": "paso de .historia",
+     "desc": "Cambia el estilo de tu historia de texto mientras la armas. Hay seis: Sangre, Medianoche, Cripta, "
+             "Ceniza, Rosa negra y Oro. Sin número, pasa al siguiente.",
+     "usos": [uso("fondo", "Pasa al siguiente estilo."), uso("fondo", "Elige el estilo 6, Oro.", "6")]},
+    {"name": "musica", "aliases": [], "category": I, "args": "<canción>", "nota": "paso de .historia",
+     "desc": "Agrega música a la historia que estás armando. Escribe el nombre de la canción y el bot la busca. "
+             "Si no la encuentra, prueba con el artista. Es opcional.",
+     "usos": [uso("musica", "Busca y elige esa canción.", "believer imagine dragons")]},
+    {"name": "subir", "aliases": [], "category": I, "args": "", "nota": "paso de .historia",
+     "desc": "Termina tu historia. Si es de texto, la sube al momento. Si es una foto, la manda al dueño para que "
+             "la apruebe y te avisa en el chat cuando decida.",
+     "usos": [uso("subir", "Sube o manda a revisión tu historia.")]},
+    {"name": "cancelar", "aliases": [], "category": I, "args": "", "nota": "paso de .historia",
+     "desc": "Cancela la historia que estás armando.",
+     "usos": [uso("cancelar", "Descarta tu historia pendiente.")]},
+    {"name": "like", "aliases": ["megusta"], "category": I, "args": "<enlace>", "nota": "con límite",
+     "desc": "Unknown le da like a una publicación o reel de Instagram. Pega el enlace. Cada publicación recibe "
+             "like una sola vez, y hay un límite de likes por persona y por día.",
+     "usos": [uso("like", "Le da like a esa publicación.", "https://www.instagram.com/p/XXXXX/")]},
+    {"name": "seguirme", "aliases": ["sigueme", "followme"], "category": I, "args": "", "nota": "si me sigues",
+     "desc": "Unknown te sigue de vuelta, pero solo si tú ya sigues la cuenta del bot. Si todavía no la sigues, te avisa.",
+     "usos": [uso("seguirme", "Te sigue de vuelta.")]},
+    {"name": "aprobar", "aliases": [], "category": I, "args": "<número>", "nota": "solo dueño",
+     "desc": "Aprueba la solicitud de una historia con foto. El bot la sube y avisa a quien la pidió. "
+             "El número llega en el mensaje de la solicitud.",
+     "usos": [uso("aprobar", "Aprueba la solicitud número 3.", "3")]},
+    {"name": "denegar", "aliases": ["negar"], "category": I, "args": "<número>", "nota": "solo dueño",
+     "desc": "Rechaza la solicitud de una historia con foto y avisa a quien la pidió.",
+     "usos": [uso("denegar", "Rechaza la solicitud número 3.", "3")]},
+    {"name": "banear", "aliases": ["ban"], "category": I, "args": "@usuario", "nota": "solo dueño",
+     "desc": "Bloquea a alguien de las acciones de la cuenta (notas, historias, likes y seguir). "
+             "El resto de comandos le siguen funcionando.",
+     "usos": [uso("banear", "Bloquea a esa persona.", "@usuario")]},
+    {"name": "desbanear", "aliases": ["unban"], "category": I, "args": "@usuario", "nota": "solo dueño",
+     "desc": "Le devuelve el acceso a las acciones de la cuenta a alguien que estaba bloqueado.",
+     "usos": [uso("desbanear", "Quita el bloqueo.", "@usuario")]},
+
+    # ── Reacciones ──
+    directa("hug", ["abrazo", "abrazar"], "Le das un abrazo", "Cuenta cuántos abrazos se han dado."),
+    directa("kiss", ["beso", "besar"], "Le das un beso", "Cuenta cuántos besos se han dado."),
+    directa("bite", ["morder", "mordida"], "Le das una mordida", "Cuenta cuántas mordidas se han dado."),
+    directa("poke", ["picar", "toquecito"], "Le das un toquecito", "Cuenta cuántos toquecitos se han dado."),
+    directa("punch", ["golpe", "golpear", "pegar"], "Le das un puñetazo", "Cuenta cuántos golpes se han dado."),
+    directa("slap", ["cachetada", "bofetada"], "Le das una cachetada", "Cuenta cuántas cachetadas se han dado.", self_ok=True),
+    directa("kill", ["matar", "asesinar"], "Mandas al más allá", "Cuenta cuántas veces se han matado."),
+    reaccion("cry", ["llorar", "llanto"], "", "con GIF",
+             "Te pones a llorar, con GIF. No lleva @. No muestra contador, pero se anota para el .top.",
+             [uso("cry", "Lloras.")]),
+    opcional("laugh", ["risa", "carcajada"], "Te ríes", "cuántas veces se han reído juntos", "tus risas en el chat"),
+    opcional("cuddle", ["acurrucar", "acurruco"], "Te acurrucas", "cuántas veces se han acurrucado", "tus acurrucos en el chat"),
+    opcional("angry", ["enojo", "enojar"], "Te enojas", "cuántas veces se han enojado entre ustedes", "tus enojos en el chat"),
+    opcional("dance", ["bailar", "baile"], "Bailas", "cuántas veces han bailado juntos", "tus bailes en el chat"),
+    opcional("run", ["correr", "huir"], "Sales corriendo", "cuántas veces han huido entre ustedes", "tus escapadas en el chat"),
+    opcional("clap", ["aplaudir", "aplauso"], "Aplaudes", "cuántos aplausos se han dado", "tus aplausos en el chat"),
+    opcional("eat", ["comer", "nom"], "Te pones a comer", "cuántas veces han comido juntos", "tus comidas en el chat"),
+    reaccion("hi", ["hola", "saludo"], "[@usuario]", "con GIF",
+             "Saludas, a todo el chat o a alguien en concreto, con GIF.",
+             [uso("hi", "Saludas a todos."), uso("hi", "Saludas a esa persona.", "@usuario")]),
+]
+
+
+def main():
+    data = json.loads(FILE.read_text(encoding="utf-8"))
+    viejos = {c["name"]: c for c in data["commands"]}
+    nuevos = []
+    for c in COMANDOS:
+        c = dict(c)
+        if c["name"] in viejos and "aliases" in viejos[c["name"]]:
+            c["aliases"] = viejos[c["name"]]["aliases"]      # coinciden con el bot
+        nuevos.append(c)
+    propios = {c["name"] for c in nuevos}
+    resto = [c for c in data["commands"] if c["name"] not in propios and c["name"] not in QUITAR]   # cualquier otro que ya hubiera
+    for c in resto:
+        c.setdefault("aliases", [])
+    data["categories"] = [{"id": i, "name": n} for i, n in CATEGORIAS]
+    orden = {i: k for k, (i, _) in enumerate(CATEGORIAS)}
+    data["commands"] = sorted(nuevos + resto, key=lambda c: orden.get(c.get("category"), 99))
+    data["bot"] = "Unknown"
+    data["updated"] = datetime.now(timezone(timedelta(hours=-5))).strftime("%Y-%m-%d")
+    FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"✔ {len(nuevos)} comandos actualizados" + (f" (y {len(resto)} más intactos)" if resto else ""))
+    try:
+        subprocess.run(["git", "add", "-A"], cwd=CARPETA, check=True)
+        r = subprocess.run(["git", "commit", "-m", "menú: descripciones al día"], cwd=CARPETA)
+        if r.returncode == 0:
+            subprocess.run(["git", "push"], cwd=CARPETA, check=True)
+            print("✔ Publicado. La página se actualiza en ~1 minuto.")
+        else:
+            print("Nada nuevo que publicar (ya estaba).")
+    except subprocess.CalledProcessError:
+        print("✖ No pude publicar. Corre: cd ~/axus-menu && git add -A && git commit -m x && git push")
+
+
+if __name__ == "__main__":
+    main()
