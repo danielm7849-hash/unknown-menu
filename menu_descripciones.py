@@ -157,6 +157,20 @@ COMANDOS = [
              "El día cambia a las 12:00 AM hora de Colombia. Si dejas pasar un día, la racha vuelve a empezar. "
              "La racha es por chat.",
      "usos": [uso("daily", "Cobras tu bono del día y ves tu racha.")]},
+    {"name": "cumple", "aliases": ["cumpleanos", "birthday"], "category": E, "args": "[fecha | @usuario | borrar]", "nota": "regalo anual",
+     "desc": "Guarda tu cumpleaños una sola vez y vale en todos los chats donde esté el bot. Escribe el día y el mes (15/03); "
+             "si pones también el año (15/03/2005), la tarjeta muestra tu edad. El día de tu cumpleaños, el bot te felicita con una "
+             "tarjeta con tu foto, del estilo de tu .saldo, y te regala 1.000 Momentum en cada chat donde te felicite. "
+             "Para recibir el regalo, tu cumpleaños tiene que estar guardado desde 7 días antes. Solo puedes cambiarlo una vez. "
+             "Sin nada, muestra el tuyo; con @usuario, el de otra persona; con 'borrar', lo elimina.",
+     "usos": [uso("cumple", "Guardas tu cumpleaños (día y mes).", "15/03"),
+              uso("cumple", "Lo guardas con año para mostrar tu edad.", "15/03/2005"),
+              uso("cumple", "Ves el cumpleaños de esa persona.", "@usuario"),
+              uso("cumple", "Borras tu cumpleaños.", "borrar")]},
+    {"name": "cumples", "aliases": [], "category": E, "args": "", "nota": "próximos del chat",
+     "desc": "Lista los próximos cumpleaños de las personas de este chat, ordenados por fecha, con los días que faltan. "
+             "Solo salen quienes ya guardaron su cumpleaños con .cumple.",
+     "usos": [uso("cumples", "Ves los próximos cumpleaños del chat.")]},
     {"name": "dar", "aliases": ["transferir", "enviar"], "category": E, "args": "@usuario <cantidad>", "nota": "5% de impuesto",
      "desc": "Le das Momentum a alguien del chat. El banco se queda con un 5% de impuesto y la otra persona recibe el resto. "
              "Mínimo 10 Momentum y hasta 5.000 por día. No puedes darte a ti mismo ni dar si tienes una deuda vencida.",

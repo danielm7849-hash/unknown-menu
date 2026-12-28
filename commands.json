@@ -405,6 +405,53 @@
       ]
     },
     {
+      "name": "cumple",
+      "aliases": [
+        "cumpleanos",
+        "birthday"
+      ],
+      "category": "economia",
+      "args": "[fecha | @usuario | borrar]",
+      "nota": "regalo anual",
+      "desc": "Guarda tu cumpleaños una sola vez y vale en todos los chats donde esté el bot. Escribe el día y el mes (15/03); si pones también el año (15/03/2005), la tarjeta muestra tu edad. El día de tu cumpleaños, el bot te felicita con una tarjeta con tu foto, del estilo de tu .saldo, y te regala 1.000 Momentum en cada chat donde te felicite. Para recibir el regalo, tu cumpleaños tiene que estar guardado desde 7 días antes. Solo puedes cambiarlo una vez. Sin nada, muestra el tuyo; con @usuario, el de otra persona; con 'borrar', lo elimina.",
+      "usos": [
+        {
+          "c": "cumple",
+          "t": "Guardas tu cumpleaños (día y mes).",
+          "a": "15/03"
+        },
+        {
+          "c": "cumple",
+          "t": "Lo guardas con año para mostrar tu edad.",
+          "a": "15/03/2005"
+        },
+        {
+          "c": "cumple",
+          "t": "Ves el cumpleaños de esa persona.",
+          "a": "@usuario"
+        },
+        {
+          "c": "cumple",
+          "t": "Borras tu cumpleaños.",
+          "a": "borrar"
+        }
+      ]
+    },
+    {
+      "name": "cumples",
+      "aliases": [],
+      "category": "economia",
+      "args": "",
+      "nota": "próximos del chat",
+      "desc": "Lista los próximos cumpleaños de las personas de este chat, ordenados por fecha, con los días que faltan. Solo salen quienes ya guardaron su cumpleaños con .cumple.",
+      "usos": [
+        {
+          "c": "cumples",
+          "t": "Ves los próximos cumpleaños del chat."
+        }
+      ]
+    },
+    {
       "name": "dar",
       "aliases": [
         "transferir",
