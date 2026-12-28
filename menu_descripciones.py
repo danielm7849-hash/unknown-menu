@@ -157,7 +157,7 @@ COMANDOS = [
              "El día cambia a las 12:00 AM hora de Colombia. Si dejas pasar un día, la racha vuelve a empezar. "
              "La racha es por chat.",
      "usos": [uso("daily", "Cobras tu bono del día y ves tu racha.")]},
-    {"name": "cumple", "aliases": ["cumpleanos", "birthday"], "category": E, "args": "[fecha | @usuario | borrar]", "nota": "regalo anual",
+    {"name": "cumple", "aliases": ["cumpleanos", "birthday"], "category": G, "args": "[fecha | @usuario | borrar]", "nota": "regalo anual",
      "desc": "Guarda tu cumpleaños una sola vez y vale en todos los chats donde esté el bot. Escribe el día y el mes (15/03); "
              "si pones también el año (15/03/2005), la tarjeta muestra tu edad. El día de tu cumpleaños, el bot te felicita con una "
              "tarjeta con tu foto, del estilo de tu .saldo, y te regala 1.000 Momentum en cada chat donde te felicite. "
@@ -167,7 +167,7 @@ COMANDOS = [
               uso("cumple", "Lo guardas con año para mostrar tu edad.", "15/03/2005"),
               uso("cumple", "Ves el cumpleaños de esa persona.", "@usuario"),
               uso("cumple", "Borras tu cumpleaños.", "borrar")]},
-    {"name": "cumples", "aliases": [], "category": E, "args": "", "nota": "próximos del chat",
+    {"name": "cumples", "aliases": [], "category": G, "args": "", "nota": "próximos del chat",
      "desc": "Lista los próximos cumpleaños de las personas de este chat, ordenados por fecha, con los días que faltan. "
              "Solo salen quienes ya guardaron su cumpleaños con .cumple.",
      "usos": [uso("cumples", "Ves los próximos cumpleaños del chat.")]},
