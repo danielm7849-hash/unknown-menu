@@ -1,6 +1,6 @@
 {
   "bot": "Unknown",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "prefixes": [
     ".",
     "!",
@@ -448,6 +448,28 @@
         {
           "c": "daily",
           "t": "Cobras tu bono del día y ves tu racha."
+        }
+      ]
+    },
+    {
+      "name": "loteria",
+      "aliases": [
+        "sorteo",
+        "boleto"
+      ],
+      "category": "economia",
+      "args": "[comun | plata | oro]",
+      "nota": "sorteo semanal",
+      "desc": "Lotería semanal de cada chat. Compras un boleto (uno por persona): Común 300, Plata 700 u Oro 1.500 Momentum. Cada tipo tiene su propio pozo y compites solo con quienes compraron el mismo tipo. El domingo a las 8:00 PM (hora de Colombia) el bot sortea un ganador por tipo, que se lleva todo el pozo más un 20% extra que pone el banco si le sobra dinero. Si en un tipo hay menos de 2 boletos, se devuelve el dinero. Sin nada, muestra los pozos y tu boleto.",
+      "usos": [
+        {
+          "c": "loteria",
+          "t": "Ves los pozos, cuánto falta para el sorteo y tu boleto."
+        },
+        {
+          "c": "loteria",
+          "t": "Compras un boleto Común (también plata u oro).",
+          "a": "comun"
         }
       ]
     },

@@ -171,6 +171,13 @@ COMANDOS = [
      "desc": "Lista los próximos cumpleaños de las personas de este chat, ordenados por fecha, con los días que faltan. "
              "Solo salen quienes ya guardaron su cumpleaños con .cumple.",
      "usos": [uso("cumples", "Ves los próximos cumpleaños del chat.")]},
+    {"name": "loteria", "aliases": ["sorteo", "boleto"], "category": E, "args": "[comun | plata | oro]", "nota": "sorteo semanal",
+     "desc": "Lotería semanal de cada chat. Compras un boleto (uno por persona): Común 300, Plata 700 u Oro 1.500 Momentum. "
+             "Cada tipo tiene su propio pozo y compites solo con quienes compraron el mismo tipo. El domingo a las 8:00 PM (hora de Colombia) "
+             "el bot sortea un ganador por tipo, que se lleva todo el pozo más un 20% extra que pone el banco si le sobra dinero. "
+             "Si en un tipo hay menos de 2 boletos, se devuelve el dinero. Sin nada, muestra los pozos y tu boleto.",
+     "usos": [uso("loteria", "Ves los pozos, cuánto falta para el sorteo y tu boleto."),
+              uso("loteria", "Compras un boleto Común (también plata u oro).", "comun")]},
     {"name": "dar", "aliases": ["transferir", "enviar"], "category": E, "args": "@usuario <cantidad>", "nota": "5% de impuesto",
      "desc": "Le das Momentum a alguien del chat. El banco se queda con un 5% de impuesto y la otra persona recibe el resto. "
              "Mínimo 10 Momentum y hasta 5.000 por día. No puedes darte a ti mismo ni dar si tienes una deuda vencida.",
