@@ -125,7 +125,7 @@ COMANDOS = [
              "Cada respuesta sale de un montón de frases distintas, así que no se repiten fácil. Es para divertirse.",
      "usos": [uso("ouija", "Los espíritus responden tu pregunta.", "¿me irá bien en el examen?")]},
     {"name": "todos", "aliases": ["everyone", "all"], "category": G, "args": "[mensaje]", "nota": "menciona a todos",
-     "desc": "Menciona a todas las personas del grupo en un solo mensaje, para llamar la atención de todos. "
+     "desc": "Escribe el @ de todas las personas del grupo en un solo mensaje, para llamar la atención de todos. "
              "Puedes agregar un mensaje (máximo 100 letras). Se puede usar una vez cada 10 minutos por grupo para "
              "que no se abuse.",
      "usos": [uso("todos", "Llama a todo el grupo."),

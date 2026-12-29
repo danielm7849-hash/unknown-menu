@@ -301,7 +301,7 @@
       "category": "grupo",
       "args": "[mensaje]",
       "nota": "menciona a todos",
-      "desc": "Menciona a todas las personas del grupo en un solo mensaje, para llamar la atención de todos. Puedes agregar un mensaje (máximo 100 letras). Se puede usar una vez cada 10 minutos por grupo para que no se abuse.",
+      "desc": "Escribe el @ de todas las personas del grupo en un solo mensaje, para llamar la atención de todos. Puedes agregar un mensaje (máximo 100 letras). Se puede usar una vez cada 10 minutos por grupo para que no se abuse.",
       "usos": [
         {
           "c": "todos",
