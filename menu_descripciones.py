@@ -282,13 +282,14 @@ COMANDOS = [
     {"name": "denegar", "aliases": ["negar"], "category": I, "args": "<número>", "nota": "solo dueño",
      "desc": "Rechaza la solicitud de una historia con foto y avisa a quien la pidió.",
      "usos": [uso("denegar", "Rechaza la solicitud número 3.", "3")]},
-    {"name": "banear", "aliases": ["ban"], "category": I, "args": "@usuario", "nota": "solo dueño",
-     "desc": "Bloquea a alguien de las acciones de la cuenta (notas, historias, likes y seguir). "
-             "El resto de comandos le siguen funcionando.",
-     "usos": [uso("banear", "Bloquea a esa persona.", "@usuario")]},
-    {"name": "desbanear", "aliases": ["unban"], "category": I, "args": "@usuario", "nota": "solo dueño",
-     "desc": "Le devuelve el acceso a las acciones de la cuenta a alguien que estaba bloqueado.",
-     "usos": [uso("desbanear", "Quita el bloqueo.", "@usuario")]},
+    {"name": "banear", "aliases": ["ban"], "category": U, "args": "[@usuario]", "nota": "solo dueño",
+     "desc": "Bloquea a una persona para que no pueda usar el bot en ningún chat donde esté Unknown. "
+             "Funciona aunque no esté en el chat donde lo escribes. Sin usuario muestra la lista de baneados.",
+     "usos": [uso("banear", "Bloquea a esa persona en todos los chats.", "@usuario"),
+              uso("banear", "Muestra quién está baneado.")]},
+    {"name": "desbanear", "aliases": ["unban"], "category": U, "args": "@usuario", "nota": "solo dueño",
+     "desc": "Le devuelve el acceso al bot a alguien que estaba baneado.",
+     "usos": [uso("desbanear", "Quita el baneo.", "@usuario")]},
 
     # ── Reacciones ──
     directa("hug", ["abrazo", "abrazar"], "Le das un abrazo", "Cuenta cuántos abrazos se han dado."),

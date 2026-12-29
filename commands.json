@@ -166,6 +166,44 @@
       ]
     },
     {
+      "name": "banear",
+      "aliases": [
+        "ban"
+      ],
+      "category": "utilidad",
+      "args": "[@usuario]",
+      "nota": "solo dueño",
+      "desc": "Bloquea a una persona para que no pueda usar el bot en ningún chat donde esté Unknown. Funciona aunque no esté en el chat donde lo escribes. Sin usuario muestra la lista de baneados.",
+      "usos": [
+        {
+          "c": "banear",
+          "t": "Bloquea a esa persona en todos los chats.",
+          "a": "@usuario"
+        },
+        {
+          "c": "banear",
+          "t": "Muestra quién está baneado."
+        }
+      ]
+    },
+    {
+      "name": "desbanear",
+      "aliases": [
+        "unban"
+      ],
+      "category": "utilidad",
+      "args": "@usuario",
+      "nota": "solo dueño",
+      "desc": "Le devuelve el acceso al bot a alguien que estaba baneado.",
+      "usos": [
+        {
+          "c": "desbanear",
+          "t": "Quita el baneo.",
+          "a": "@usuario"
+        }
+      ]
+    },
+    {
       "name": "top",
       "aliases": [
         "ranking"
@@ -884,40 +922,6 @@
           "c": "denegar",
           "t": "Rechaza la solicitud número 3.",
           "a": "3"
-        }
-      ]
-    },
-    {
-      "name": "banear",
-      "aliases": [
-        "ban"
-      ],
-      "category": "instagram",
-      "args": "@usuario",
-      "nota": "solo dueño",
-      "desc": "Bloquea a alguien de las acciones de la cuenta (notas, historias, likes y seguir). El resto de comandos le siguen funcionando.",
-      "usos": [
-        {
-          "c": "banear",
-          "t": "Bloquea a esa persona.",
-          "a": "@usuario"
-        }
-      ]
-    },
-    {
-      "name": "desbanear",
-      "aliases": [
-        "unban"
-      ],
-      "category": "instagram",
-      "args": "@usuario",
-      "nota": "solo dueño",
-      "desc": "Le devuelve el acceso a las acciones de la cuenta a alguien que estaba bloqueado.",
-      "usos": [
-        {
-          "c": "desbanear",
-          "t": "Quita el bloqueo.",
-          "a": "@usuario"
         }
       ]
     },
