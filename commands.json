@@ -132,6 +132,40 @@
       ]
     },
     {
+      "name": "reminder",
+      "aliases": [
+        "recordar",
+        "recordatorio",
+        "recordatorios",
+        "remind"
+      ],
+      "category": "utilidad",
+      "args": "<tiempo> <texto>",
+      "nota": "te avisa a la hora",
+      "desc": "Te deja un recordatorio y el bot te menciona en el chat cuando llegue la hora. Puedes poner cuánto falta (30m, 2h, 1d, 1h30m) o una hora fija en horario de Colombia (8pm, 7:30am, mañana 6am). Máximo 5 recordatorios a la vez, hasta 7 días y 100 letras cada uno. Sin nada, muestra los tuyos; con 'borrar' y el número, quita uno.",
+      "usos": [
+        {
+          "c": "reminder",
+          "t": "Te avisa en 30 minutos.",
+          "a": "30m sacar la ropa"
+        },
+        {
+          "c": "reminder",
+          "t": "Te avisa a esa hora (hora de Colombia).",
+          "a": "8pm hacer la tarea"
+        },
+        {
+          "c": "reminder",
+          "t": "Ves tus recordatorios."
+        },
+        {
+          "c": "reminder",
+          "t": "Borras el recordatorio número 1.",
+          "a": "borrar 1"
+        }
+      ]
+    },
+    {
       "name": "top",
       "aliases": [
         "ranking"
@@ -328,6 +362,21 @@
           "c": "ship",
           "t": "Esas dos personas.",
           "a": "@usuario @usuario"
+        }
+      ]
+    },
+    {
+      "name": "ouija",
+      "aliases": [],
+      "category": "diversion",
+      "args": "<pregunta>",
+      "nota": "los espíritus responden",
+      "desc": "Le haces una pregunta a los espíritus y la tabla responde: sí, no, tal vez o algo mucho más oscuro. Cada respuesta sale de un montón de frases distintas, así que no se repiten fácil. Es para divertirse.",
+      "usos": [
+        {
+          "c": "ouija",
+          "t": "Los espíritus responden tu pregunta.",
+          "a": "¿me irá bien en el examen?"
         }
       ]
     },

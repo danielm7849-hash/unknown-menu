@@ -120,6 +120,10 @@ COMANDOS = [
      "usos": [uso("ship", "Tú con alguien del chat al azar."),
               uso("ship", "Tú con esa persona.", "@usuario"),
               uso("ship", "Esas dos personas.", "@usuario @usuario")]},
+    {"name": "ouija", "aliases": [], "category": D, "args": "<pregunta>", "nota": "los espíritus responden",
+     "desc": "Le haces una pregunta a los espíritus y la tabla responde: sí, no, tal vez o algo mucho más oscuro. "
+             "Cada respuesta sale de un montón de frases distintas, así que no se repiten fácil. Es para divertirse.",
+     "usos": [uso("ouija", "Los espíritus responden tu pregunta.", "¿me irá bien en el examen?")]},
     {"name": "ruleta", "aliases": ["roulette"], "category": D, "args": "[título] [@usuario @usuario]", "nota": "con tarjeta",
      "desc": "Gira la ruleta y elige a alguien del chat al azar, con una tarjeta con su foto de perfil. "
              "Puedes ponerle una razón que sale en la tarjeta (máximo 40 letras). Si mencionas a dos o más, elige solo entre "
@@ -178,6 +182,14 @@ COMANDOS = [
              "Si en un tipo hay menos de 2 boletos, se devuelve el dinero. Sin nada, muestra los pozos y tu boleto.",
      "usos": [uso("loteria", "Ves los pozos, cuánto falta para el sorteo y tu boleto."),
               uso("loteria", "Compras un boleto Común (también plata u oro).", "comun")]},
+    {"name": "reminder", "aliases": ["recordar", "recordatorio", "recordatorios", "remind"], "category": U, "args": "<tiempo> <texto>", "nota": "te avisa a la hora",
+     "desc": "Te deja un recordatorio y el bot te menciona en el chat cuando llegue la hora. Puedes poner cuánto falta (30m, 2h, 1d, "
+             "1h30m) o una hora fija en horario de Colombia (8pm, 7:30am, mañana 6am). Máximo 5 recordatorios a la vez, "
+             "hasta 7 días y 100 letras cada uno. Sin nada, muestra los tuyos; con 'borrar' y el número, quita uno.",
+     "usos": [uso("reminder", "Te avisa en 30 minutos.", "30m sacar la ropa"),
+              uso("reminder", "Te avisa a esa hora (hora de Colombia).", "8pm hacer la tarea"),
+              uso("reminder", "Ves tus recordatorios."),
+              uso("reminder", "Borras el recordatorio número 1.", "borrar 1")]},
     {"name": "dar", "aliases": ["transferir", "enviar"], "category": E, "args": "@usuario <cantidad>", "nota": "5% de impuesto",
      "desc": "Le das Momentum a alguien del chat. El banco se queda con un 5% de impuesto y la otra persona recibe el resto. "
              "Mínimo 10 Momentum y hasta 5.000 por día. No puedes darte a ti mismo ni dar si tienes una deuda vencida.",
