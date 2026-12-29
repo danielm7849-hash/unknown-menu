@@ -124,6 +124,12 @@ COMANDOS = [
      "desc": "Le haces una pregunta a los espíritus y la tabla responde: sí, no, tal vez o algo mucho más oscuro. "
              "Cada respuesta sale de un montón de frases distintas, así que no se repiten fácil. Es para divertirse.",
      "usos": [uso("ouija", "Los espíritus responden tu pregunta.", "¿me irá bien en el examen?")]},
+    {"name": "todos", "aliases": ["everyone", "all"], "category": G, "args": "[mensaje]", "nota": "menciona a todos",
+     "desc": "Menciona a todas las personas del grupo en un solo mensaje, para llamar la atención de todos. "
+             "Puedes agregar un mensaje (máximo 100 letras). Se puede usar una vez cada 10 minutos por grupo para "
+             "que no se abuse.",
+     "usos": [uso("todos", "Llama a todo el grupo."),
+              uso("todos", "Llama a todos con un aviso.", "ya empieza la película")]},
     {"name": "ruleta", "aliases": ["roulette"], "category": D, "args": "[título] [@usuario @usuario]", "nota": "con tarjeta",
      "desc": "Gira la ruleta y elige a alguien del chat al azar, con una tarjeta con su foto de perfil. "
              "Puedes ponerle una razón que sale en la tarjeta (máximo 40 letras). Si mencionas a dos o más, elige solo entre "
