@@ -196,6 +196,13 @@ COMANDOS = [
               uso("reminder", "Te avisa a esa hora (hora de Colombia).", "8pm hacer la tarea"),
               uso("reminder", "Ves tus recordatorios."),
               uso("reminder", "Borras el recordatorio número 1.", "borrar 1")]},
+    {"name": "robar", "aliases": ["rob", "steal"], "category": E, "args": "@usuario", "nota": "con riesgo",
+     "desc": "Intentas robarle Momentum a alguien del chat: te llevas entre 5% y 15% de lo que tiene (máximo 500). "
+             "Tienes 45% de que salga bien; si fallas, pagas una multa que se queda la víctima. Necesitas nivel 3 "
+             "y 200 Momentum, la víctima al menos 300, y puedes intentarlo una vez cada 2 horas. A quien le roban "
+             "queda protegido 1 hora y nadie puede intentarlo más de 3 veces al día con la misma persona. "
+             "Si tienes una deuda vencida con el banco, no puedes robar.",
+     "usos": [uso("robar", "Intentas robarle a esa persona.", "@usuario")]},
     {"name": "dar", "aliases": ["transferir", "enviar"], "category": E, "args": "@usuario <cantidad>", "nota": "5% de impuesto",
      "desc": "Le das Momentum a alguien del chat. El banco se queda con un 5% de impuesto y la otra persona recibe el resto. "
              "Mínimo 10 Momentum y hasta 5.000 por día. No puedes darte a ti mismo ni dar si tienes una deuda vencida.",
