@@ -184,7 +184,7 @@ COMANDOS = [
      "usos": [uso("dar", "Le das 500 Momentum a esa persona.", "@usuario 500")]},
     {"name": "banco", "aliases": [], "category": E, "args": "", "nota": "por chat",
      "desc": "Muestra el banco de este chat: cuánto dinero tiene y cuánto puedes pedir prestado. Cada chat tiene su banco, que empieza "
-             "con 5.000 Momentum y crece con el impuesto de .dar, un 5% extra cada vez que alguien cobra .work o .daily, y los "
+             "con 5.000 Momentum y crece con el impuesto de .dar, un 15% extra (que no se le quita a nadie) cada vez que alguien cobra .work o .daily, y los "
              "intereses. Los préstamos abren a los 3 días de que el bot entró al chat.",
      "usos": [uso("banco", "Ves el banco y cuánto puedes pedir.")]},
     {"name": "prestamo", "aliases": ["prestar"], "category": E, "args": "<cantidad>", "nota": "interés 10%",
