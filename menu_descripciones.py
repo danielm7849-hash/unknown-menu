@@ -259,7 +259,7 @@ COMANDOS = [
              "Hay estilos para tu tarjeta de .saldo y 14 mascotas con ventajas. "
              "Con lo que compres aquí, usa .comprar.",
      "usos": [uso("tienda", "Ves los estilos de tarjeta con números y precios."),
-              uso("tienda", "Ves las 14 mascotas (2 imágenes) con sus números, precios y ventajas.", "mascotas")]},
+              uso("tienda", "Ves las 14 mascotas (3 imágenes) con sus números, precios y ventajas.", "mascotas")]},
     {"name": "comprar", "aliases": ["compra", "buy"], "category": E, "args": "<número | nombre>", "nota": "con Momentum",
      "desc": "Compra con tus Momentum lo que quieras de la tienda. Pones el número que aparece en .tienda o el nombre. "
              "Si no te alcanza, te dice cuánto te falta. Lo que compras es tuyo para siempre. "
