@@ -228,6 +228,14 @@ COMANDOS = [
              "Si tienes una deuda vencida con el banco, no puedes robar. "
              "🐾 Cuervo, Dragón y Camaleón ayudan al ladrón; Lobo, Tortuga y Camaleón protegen a la víctima.",
      "usos": [uso("robar", "Intentas robarle a esa persona.", "@usuario")]},
+    {"name": "coinflip", "aliases": ["cf", "moneda", "flip"], "category": E, "args": "<cara|sello> <apuesta>", "nota": "casino",
+     "desc": "Apuestas Momentum a cara o sello. Si aciertas, ganas el doble de lo que apostaste; si fallas, lo pierdes. "
+             "Apuestas de 50 a 1.000 Momentum y puedes tirar una vez cada 20 segundos. El banco del chat es la casa: "
+             "paga los premios y se queda con lo que se pierde, así que si el banco está bajo no puede pagar apuestas grandes. "
+             "Con 'todo' apuestas lo que tengas (hasta 1.000). No puedes apostar con una deuda vencida.",
+     "usos": [uso("coinflip", "Apuestas 100 a cara.", "cara 100"),
+              uso("coinflip", "Apuestas 200 a sello.", "sello 200"),
+              uso("coinflip", "Apuestas todo lo que tengas (máximo 1.000).", "cara todo")]},
     {"name": "dar", "aliases": ["transferir", "enviar"], "category": E, "args": "@usuario <cantidad>", "nota": "5% de impuesto",
      "desc": "Le das Momentum a alguien del chat. El banco se queda con un 5% de impuesto y la otra persona recibe el resto. "
              "Mínimo 10 Momentum y hasta 5.000 por día. No puedes darte a ti mismo ni dar si tienes una deuda vencida. 🐾 La Araña sube el límite diario, baja el impuesto a 1% y quien la tiene recibe sin impuesto.",

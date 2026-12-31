@@ -605,6 +605,35 @@
       ]
     },
     {
+      "name": "coinflip",
+      "aliases": [
+        "cf",
+        "moneda",
+        "flip"
+      ],
+      "category": "economia",
+      "args": "<cara|sello> <apuesta>",
+      "nota": "casino",
+      "desc": "Apuestas Momentum a cara o sello. Si aciertas, ganas el doble de lo que apostaste; si fallas, lo pierdes. Apuestas de 50 a 1.000 Momentum y puedes tirar una vez cada 20 segundos. El banco del chat es la casa: paga los premios y se queda con lo que se pierde, así que si el banco está bajo no puede pagar apuestas grandes. Con 'todo' apuestas lo que tengas (hasta 1.000). No puedes apostar con una deuda vencida.",
+      "usos": [
+        {
+          "c": "coinflip",
+          "t": "Apuestas 100 a cara.",
+          "a": "cara 100"
+        },
+        {
+          "c": "coinflip",
+          "t": "Apuestas 200 a sello.",
+          "a": "sello 200"
+        },
+        {
+          "c": "coinflip",
+          "t": "Apuestas todo lo que tengas (máximo 1.000).",
+          "a": "cara todo"
+        }
+      ]
+    },
+    {
       "name": "dar",
       "aliases": [
         "transferir",
