@@ -16,6 +16,7 @@ CATEGORIAS = [
     ("grupo", "Grupo"),
     ("diversion", "Diversión"),
     ("economia", "Economía"),
+    ("mascotas", "Mascotas"),
     ("instagram", "Instagram"),
     ("reacciones", "Reacciones"),
 ]
@@ -26,6 +27,7 @@ D = "diversion"
 R = "reacciones"
 E = "economia"
 I = "instagram"
+M = "mascotas"
 
 
 def uso(c, t, a=None):
@@ -196,6 +198,28 @@ COMANDOS = [
               uso("reminder", "Te avisa a esa hora (hora de Colombia).", "8pm hacer la tarea"),
               uso("reminder", "Ves tus recordatorios."),
               uso("reminder", "Borras el recordatorio número 1.", "borrar 1")]},
+    {"name": "mascota", "aliases": ["mascotas", "pet"], "category": M, "args": "[lista | número | nombre X | @usuario]", "nota": "con tarjeta",
+     "desc": "Tu mascota, con su tarjeta: nivel, XP, habilidades y cuántas veces la cuidaste. Se compran en .tienda mascotas con .comprar "
+             "(hay 14, cada una con su ventaja). Puedes tener varias en un chat, pero solo la activa da su ventaja y gana XP. "
+             "Con .mascota lista ves las que tienes y con .mascota 2 cambias la activa (una vez cada 12 horas). "
+             "Con .mascota nombre Sombra le pones nombre (el primero es gratis, luego una vez al día; hasta 16 letras o números). "
+             "Con .mascota @usuario ves la de otra persona. Tus mascotas son de cada chat, igual que tu saldo.",
+     "usos": [uso("mascota", "Ves la tarjeta de tu mascota activa."),
+              uso("mascota", "Ves todas tus mascotas con su número.", "lista"),
+              uso("mascota", "Cambias tu mascota activa a la número 2.", "2"),
+              uso("mascota", "Le pones nombre a tu mascota activa.", "nombre Sombra"),
+              uso("mascota", "Ves la mascota de esa persona.", "@usuario")]},
+    {"name": "alimentar", "aliases": ["feed", "comer"], "category": M, "args": "", "nota": "50 Momentum",
+     "desc": "Le das de comer a tu mascota activa. Cuesta 50 Momentum (van al banco del chat), le da 20 XP y puedes hacerlo "
+             "una vez cada 4 horas. Es lo que más XP da.",
+     "usos": [uso("alimentar", "Alimentas a tu mascota: +20 XP.")]},
+    {"name": "jugar", "aliases": ["play"], "category": M, "args": "", "nota": "gratis",
+     "desc": "Juegas con tu mascota activa. Es gratis, le da 12 XP y puedes hacerlo una vez cada 2 horas.",
+     "usos": [uso("jugar", "Juegas con tu mascota: +12 XP.")]},
+    {"name": "acariciar", "aliases": ["acaricia", "caricia"], "category": M, "args": "", "nota": "gratis",
+     "desc": "Acaricias a tu mascota activa. Es gratis, le da 5 XP y puedes hacerlo una vez cada hora. "
+             "Los niveles se logran con 100, 300, 700 y 1.500 XP; sus habilidades se abren en los niveles 1, 3 y 5.",
+     "usos": [uso("acariciar", "Acaricias a tu mascota: +5 XP.")]},
     {"name": "robar", "aliases": ["rob", "steal"], "category": E, "args": "@usuario", "nota": "con riesgo",
      "desc": "Intentas robarle Momentum a alguien del chat: te llevas entre 5% y 15% de lo que tiene (máximo 500). "
              "Tienes 45% de que salga bien; si fallas, pagas una multa que se queda la víctima. Necesitas nivel 3 "
@@ -231,13 +255,16 @@ COMANDOS = [
               uso("saldo", "La tarjeta de esa persona.", "@usuario")]},
     {"name": "tienda", "aliases": ["shop", "store"], "category": E, "args": "", "nota": "con imagen",
      "desc": "Muestra la tienda de Unknown con todo lo que se puede comprar, cada cosa con su número y su precio. "
-             "Por ahora hay estilos para tu tarjeta de .saldo; pronto habrá decoración de perfil e ítems. "
+             "Hay estilos para tu tarjeta de .saldo y 14 mascotas con ventajas. "
              "Con lo que compres aquí, usa .comprar.",
-     "usos": [uso("tienda", "Ves el catálogo con números y precios.")]},
-    {"name": "comprar", "aliases": ["compra", "buy"], "category": E, "args": "<número>", "nota": "con Momentum",
-     "desc": "Compra con tus Momentum lo que quieras de la tienda. Pones el número que aparece en .tienda. "
-             "Si no te alcanza, te dice cuánto te falta. Lo que compras es tuyo para siempre.",
-     "usos": [uso("comprar", "Compra el artículo con ese número de la tienda.", "3")]},
+     "usos": [uso("tienda", "Ves los estilos de tarjeta con números y precios."),
+              uso("tienda", "Ves las 14 mascotas (2 imágenes) con sus números, precios y ventajas.", "mascotas")]},
+    {"name": "comprar", "aliases": ["compra", "buy"], "category": E, "args": "<número | nombre>", "nota": "con Momentum",
+     "desc": "Compra con tus Momentum lo que quieras de la tienda. Pones el número que aparece en .tienda o el nombre. "
+             "Si no te alcanza, te dice cuánto te falta. Lo que compras es tuyo para siempre. "
+             "Las mascotas se compran por chat y puedes tener una de cada especie.",
+     "usos": [uso("comprar", "Compra el artículo con ese número de la tienda.", "3"),
+              uso("comprar", "Adopta una mascota por su nombre.", "gato negro")]},
     {"name": "estilo", "aliases": ["estilos", "style"], "category": E, "args": "[número]", "nota": "tarjeta de saldo",
      "desc": "Elige con qué estilo se ve tu tarjeta de .saldo. Solo sirven los estilos que ya compraste "
              "(el Predeterminado es gratis). Sin número te muestra cuáles tienes y cuál está activo. "
