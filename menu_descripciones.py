@@ -82,14 +82,15 @@ COMANDOS = [
     # ── Grupo ──
     {"name": "top", "aliases": ["ranking"], "category": G, "args": "<tema>", "nota": "tarjeta con fotos",
      "desc": "Arma un Top 10 del grupo como imagen, con las fotos de perfil. Si escribes un tema con datos reales "
-             "(mensajes, abrazos, besos, golpes, mordidas, mimos, risas, llantos, bailes, muertes o ruleta), el top sale "
+             "(mensajes, abrazos, besos, golpes, mordidas, mimos, risas, llantos, bailes, muertes, ruleta, pesca o legendarios), el top sale "
              "de lo que de verdad pasó en el chat. Si escribes cualquier otra cosa, el bot elige personas al azar. "
              "Ejemplo: \".top los más guapos\" te da un top al azar con ese título. Cada vez la tarjeta cambia de color.",
      "usos": [uso("top", "Top al azar con tu propio título.", "los más guapos"),
               uso("top", "Quién más escribe en el chat.", "mensajes"),
               uso("top", "Quién da más abrazos.", "abrazos"),
               uso("top", "Quién recibe más abrazos.", "abrazos recibidos"),
-              uso("top", "A quién ha elegido más la ruleta.", "ruleta")]},
+              uso("top", "A quién ha elegido más la ruleta.", "ruleta"),
+              uso("top", "Quién más ha pescado.", "pescar")]},
     {"name": "bienvenida", "aliases": ["welcome"], "category": G, "args": "[opción]", "nota": "solo admins",
      "desc": "Saluda automáticamente a quien entra al grupo. Viene apagada y se configura por grupo. "
              "Solo los admins pueden cambiarla.",
@@ -228,6 +229,18 @@ COMANDOS = [
              "Si tienes una deuda vencida con el banco, no puedes robar. "
              "🐾 Cuervo, Dragón y Camaleón ayudan al ladrón; Lobo, Tortuga y Camaleón protegen a la víctima.",
      "usos": [uso("robar", "Intentas robarle a esa persona.", "@usuario")]},
+    {"name": "pescar", "aliases": ["pesca", "fish"], "category": E, "args": "", "nota": "cada 25 a 45 min",
+     "desc": "Lanzas la caña y pescas algo al azar: desde basura hasta un legendario que paga mucho. Ganas Momentum y un poco de experiencia, "
+             "y el banco del chat también gana. Puedes pescar cada 45 minutos con la caña de madera (gratis); las cañas de la tienda esperan menos, "
+             "sacan menos basura y pagan más, pero se rompen con el uso. Se anota para .top pescar y .top legendarios.",
+     "usos": [uso("pescar", "Lanzas la caña con la que tengas equipada.")]},
+    {"name": "cana", "aliases": ["canas", "rod", "equipar"], "category": E, "args": "[número | nombre]", "nota": "equipar caña",
+     "desc": "Ves tus cañas con los usos que les quedan y cuál tienes equipada. Con el número o el nombre equipas otra (solo las que ya compraste). "
+             "La de madera viene gratis y no se rompe; las demás se rompen al gastar sus usos y hay que comprarlas de nuevo. "
+             "Si se rompe la que llevas puesta, el bot pone la de madera.",
+     "usos": [uso("cana", "Ves tus cañas y la que llevas."),
+              uso("cana", "Equipas la caña de oro.", "oro"),
+              uso("cana", "Equipas la caña número 22.", "22")]},
     {"name": "coinflip", "aliases": ["cf", "moneda", "flip"], "category": E, "args": "<cara|sello> <apuesta>", "nota": "casino",
      "desc": "Apuestas Momentum a cara o sello. Si aciertas, ganas el doble de lo que apostaste; si fallas, lo pierdes. "
              "Apuestas de 50 a 1.000 Momentum y puedes tirar una vez cada 20 segundos. El banco del chat es la casa: "
@@ -264,16 +277,18 @@ COMANDOS = [
               uso("saldo", "La tarjeta de esa persona.", "@usuario")]},
     {"name": "tienda", "aliases": ["shop", "store"], "category": E, "args": "", "nota": "con imagen",
      "desc": "Muestra la tienda de Unknown con todo lo que se puede comprar, cada cosa con su número y su precio. "
-             "Hay estilos para tu tarjeta de .saldo y 14 mascotas con ventajas. "
+             "Hay estilos para tu tarjeta de .saldo, 14 mascotas con ventajas y 5 cañas de pescar. "
              "Con lo que compres aquí, usa .comprar.",
      "usos": [uso("tienda", "Ves los estilos de tarjeta con números y precios."),
-              uso("tienda", "Ves las 14 mascotas (3 imágenes) con sus números, precios y ventajas.", "mascotas")]},
+              uso("tienda", "Ves las 14 mascotas (3 imágenes) con sus números, precios y ventajas.", "mascotas"),
+              uso("tienda", "Ves las cañas de pescar con sus usos y ventajas.", "cañas")]},
     {"name": "comprar", "aliases": ["compra", "buy"], "category": E, "args": "<número | nombre>", "nota": "con Momentum",
      "desc": "Compra con tus Momentum lo que quieras de la tienda. Pones el número que aparece en .tienda o el nombre. "
              "Si no te alcanza, te dice cuánto te falta. Lo que compras es tuyo para siempre. "
-             "Las mascotas se compran por chat y puedes tener una de cada especie.",
+             "Las mascotas y las cañas se compran por chat; las cañas se rompen al gastar sus usos y se pueden volver a comprar.",
      "usos": [uso("comprar", "Compra el artículo con ese número de la tienda.", "3"),
-              uso("comprar", "Adopta una mascota por su nombre.", "gato negro")]},
+              uso("comprar", "Adopta una mascota por su nombre.", "gato negro"),
+              uso("comprar", "Compras la caña de oro.", "oro")]},
     {"name": "estilo", "aliases": ["estilos", "style"], "category": E, "args": "[número]", "nota": "tarjeta de saldo",
      "desc": "Elige con qué estilo se ve tu tarjeta de .saldo. Solo sirven los estilos que ya compraste "
              "(el Predeterminado es gratis). Sin número te muestra cuáles tienes y cuál está activo. "
