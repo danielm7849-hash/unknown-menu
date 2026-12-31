@@ -118,7 +118,7 @@ COMANDOS = [
      "desc": "Mide la compatibilidad entre dos personas con un porcentaje al azar y manda una tarjeta con sus "
              "fotos de perfil, el nombre de la pareja y una frase. Con dos menciones junta a esas dos; con "
              "una, a ti con esa persona; sin nada, a ti con alguien del chat. El porcentaje cambia cada vez "
-             "que lo repites.",
+             "que lo repites. 🐾 Si uno de los dos tiene Cisne, suma +10 puntos.",
      "usos": [uso("ship", "Tú con alguien del chat al azar."),
               uso("ship", "Tú con esa persona.", "@usuario"),
               uso("ship", "Esas dos personas.", "@usuario @usuario")]},
@@ -136,7 +136,7 @@ COMANDOS = [
      "desc": "Gira la ruleta y elige a alguien del chat al azar, con una tarjeta con su foto de perfil. "
              "Puedes ponerle una razón que sale en la tarjeta (máximo 40 letras). Si mencionas a dos o más, elige solo entre "
              "ellas. No repite a la misma persona seguido y cuenta cuántas veces ha salido cada una "
-             "(mira .top ruleta).",
+             "(mira .top ruleta). 🐾 El Camaleón hace que te elija menos.",
      "usos": [uso("ruleta", "Elige a cualquiera del chat."),
               uso("ruleta", "Elige a alguien y la tarjeta lleva tu título.", "quién paga"),
               uso("ruleta", "Elige solo entre las personas que menciones.", "@usuario @usuario @usuario")]},
@@ -160,21 +160,21 @@ COMANDOS = [
              "y los raros pagan mucho, y a veces hay mal día (ganas la mitad) o propina (ganas extra). "
              "Puedes trabajar una vez cada hora. Cada mensaje y cada trabajo te dan experiencia: cuanto "
              "más nivel tienes, más fácil te salen los trabajos que mejor pagan. Cada vez que trabajas, el banco del chat también gana. Todo es por chat: cada "
-             "grupo tiene sus propias monedas y niveles.",
+             "grupo tiene sus propias monedas y niveles. 🐾 Gato negro, Zorro, Murciélago, Dragón, Conejo y Búho mejoran el .work (pago, espera, propina, XP).",
      "usos": [uso("work", "Trabajas y ganas Momentum. Muestra tu saldo y tu nivel."),
               uso("chamba", "Es lo mismo, con otro nombre.")]},
     {"name": "daily", "aliases": ["diario", "bono", "cobrar"], "category": E, "args": "", "nota": "1 vez al día",
      "desc": "Cobras tu bono del día en Momentum y experiencia. Si entras varios días seguidos, tu racha sube y el bono crece "
              "hasta el día 30; la racha sigue contando sin límite y da premios extra a los 7, 14, 30 días y más. "
              "El día cambia a las 12:00 AM hora de Colombia. Si dejas pasar un día, la racha vuelve a empezar. "
-             "La racha es por chat.",
+             "La racha es por chat. 🐾 Zorro, Dragón, Fénix, Tortuga, Conejo, Cisne y Búho mejoran el bono; el Fénix además salva o recupera la racha.",
      "usos": [uso("daily", "Cobras tu bono del día y ves tu racha.")]},
     {"name": "cumple", "aliases": ["cumpleanos", "birthday"], "category": G, "args": "[fecha | @usuario | borrar]", "nota": "regalo anual",
      "desc": "Guarda tu cumpleaños una sola vez y vale en todos los chats donde esté el bot. Escribe el día y el mes (15/03); "
              "si pones también el año (15/03/2005), la tarjeta muestra tu edad. El día de tu cumpleaños, el bot te felicita con una "
              "tarjeta con tu foto, del estilo de tu .saldo, y te regala 1.000 Momentum en cada chat donde te felicite. "
              "Para recibir el regalo, tu cumpleaños tiene que estar guardado desde 7 días antes. Solo puedes cambiarlo una vez. "
-             "Sin nada, muestra el tuyo; con @usuario, el de otra persona; con 'borrar', lo elimina.",
+             "Sin nada, muestra el tuyo; con @usuario, el de otra persona; con 'borrar', lo elimina. 🐾 Con Cisne nivel 3, el regalo es doble.",
      "usos": [uso("cumple", "Guardas tu cumpleaños (día y mes).", "15/03"),
               uso("cumple", "Lo guardas con año para mostrar tu edad.", "15/03/2005"),
               uso("cumple", "Ves el cumpleaños de esa persona.", "@usuario"),
@@ -187,13 +187,13 @@ COMANDOS = [
      "desc": "Lotería semanal de cada chat. Compras un boleto (uno por persona): Común 300, Plata 700 u Oro 1.500 Momentum. "
              "Cada tipo tiene su propio pozo y compites solo con quienes compraron el mismo tipo. El domingo a las 8:00 PM (hora de Colombia) "
              "el bot sortea un ganador por tipo, que se lleva todo el pozo más un 20% extra que pone el banco si le sobra dinero. "
-             "Si en un tipo hay menos de 2 boletos, se devuelve el dinero. Sin nada, muestra los pozos y tu boleto.",
+             "Si en un tipo hay menos de 2 boletos, se devuelve el dinero. Sin nada, muestra los pozos y tu boleto. 🐾 El Conejo nivel 5 abarata los boletos un 30%.",
      "usos": [uso("loteria", "Ves los pozos, cuánto falta para el sorteo y tu boleto."),
               uso("loteria", "Compras un boleto Común (también plata u oro).", "comun")]},
     {"name": "reminder", "aliases": ["recordar", "recordatorio", "recordatorios", "remind"], "category": U, "args": "<tiempo> <texto>", "nota": "te avisa a la hora",
      "desc": "Te deja un recordatorio y el bot te menciona en el chat cuando llegue la hora. Puedes poner cuánto falta (30m, 2h, 1d, "
              "1h30m) o una hora fija en horario de Colombia (8pm, 7:30am, mañana 6am). Máximo 5 recordatorios a la vez, "
-             "hasta 7 días y 100 letras cada uno. Sin nada, muestra los tuyos; con 'borrar' y el número, quita uno.",
+             "hasta 7 días y 100 letras cada uno (el Búho sube el límite a 7 recordatorios y 14 días). Sin nada, muestra los tuyos; con 'borrar' y el número, quita uno.",
      "usos": [uso("reminder", "Te avisa en 30 minutos.", "30m sacar la ropa"),
               uso("reminder", "Te avisa a esa hora (hora de Colombia).", "8pm hacer la tarea"),
               uso("reminder", "Ves tus recordatorios."),
@@ -209,7 +209,7 @@ COMANDOS = [
               uso("mascota", "Cambias tu mascota activa a la número 2.", "2"),
               uso("mascota", "Le pones nombre a tu mascota activa.", "nombre Sombra"),
               uso("mascota", "Ves la mascota de esa persona.", "@usuario")]},
-    {"name": "alimentar", "aliases": ["feed", "comer"], "category": M, "args": "", "nota": "50 Momentum",
+    {"name": "alimentar", "aliases": ["feed"], "category": M, "args": "", "nota": "50 Momentum",
      "desc": "Le das de comer a tu mascota activa. Cuesta 50 Momentum (van al banco del chat), le da 20 XP y puedes hacerlo "
              "una vez cada 4 horas. Es lo que más XP da.",
      "usos": [uso("alimentar", "Alimentas a tu mascota: +20 XP.")]},
@@ -225,11 +225,12 @@ COMANDOS = [
              "Tienes 45% de que salga bien; si fallas, pagas una multa que se queda la víctima. Necesitas nivel 3 "
              "y 200 Momentum, la víctima al menos 300, y puedes intentarlo una vez cada 2 horas. A quien le roban "
              "queda protegido 1 hora y nadie puede intentarlo más de 3 veces al día con la misma persona. "
-             "Si tienes una deuda vencida con el banco, no puedes robar.",
+             "Si tienes una deuda vencida con el banco, no puedes robar. "
+             "🐾 Cuervo, Dragón y Camaleón ayudan al ladrón; Lobo y Tortuga protegen a la víctima.",
      "usos": [uso("robar", "Intentas robarle a esa persona.", "@usuario")]},
     {"name": "dar", "aliases": ["transferir", "enviar"], "category": E, "args": "@usuario <cantidad>", "nota": "5% de impuesto",
      "desc": "Le das Momentum a alguien del chat. El banco se queda con un 5% de impuesto y la otra persona recibe el resto. "
-             "Mínimo 10 Momentum y hasta 5.000 por día. No puedes darte a ti mismo ni dar si tienes una deuda vencida.",
+             "Mínimo 10 Momentum y hasta 5.000 por día. No puedes darte a ti mismo ni dar si tienes una deuda vencida. 🐾 La Araña baja el impuesto y sube el límite diario.",
      "usos": [uso("dar", "Le das 500 Momentum a esa persona.", "@usuario 500")]},
     {"name": "banco", "aliases": [], "category": E, "args": "", "nota": "por chat",
      "desc": "Muestra el banco de este chat: cuánto dinero tiene y cuánto puedes pedir prestado. Cada chat tiene su banco, que empieza "
@@ -239,7 +240,7 @@ COMANDOS = [
     {"name": "prestamo", "aliases": ["prestar"], "category": E, "args": "<cantidad>", "nota": "interés 10%",
      "desc": "Pides Momentum prestados al banco. Puedes pedir hasta tu nivel x 300 (máximo 5.000), un préstamo a la vez. "
              "Devuelves lo prestado más 10% de interés en 3 días. Si te pasas del plazo, la mitad de lo que ganes con .work y "
-             ".daily va a la deuda hasta pagarla. El banco siempre se queda con una reserva y no presta de ahí.",
+             ".daily va a la deuda hasta pagarla. El banco siempre se queda con una reserva y no presta de ahí. 🐾 La Serpiente baja el interés, alarga el plazo y sube el máximo.",
      "usos": [uso("prestamo", "Pides 1.000 Momentum al banco.", "1000")]},
     {"name": "deuda", "aliases": ["deudas"], "category": E, "args": "", "nota": "tu préstamo",
      "desc": "Muestra tu deuda con el banco, cuánto debes y cuánto tiempo te queda para pagarla.",
