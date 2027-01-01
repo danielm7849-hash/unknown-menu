@@ -210,14 +210,14 @@ COMANDOS = [
               uso("mascota", "Cambias tu mascota activa a la número 2.", "2"),
               uso("mascota", "Le pones nombre a tu mascota activa.", "nombre Sombra"),
               uso("mascota", "Ves la mascota de esa persona.", "@usuario")]},
-    {"name": "alimentar", "aliases": ["feed"], "category": M, "args": "", "nota": "50 Momentum",
+    {"name": "alimentar", "aliases": ["feed"], "category": M, "args": "", "nota": "50 Momentum · +20 XP",
      "desc": "Le das de comer a tu mascota activa. Cuesta 50 Momentum (van al banco del chat), le da 20 XP y puedes hacerlo "
              "una vez cada 4 horas. Es lo que más XP da.",
      "usos": [uso("alimentar", "Alimentas a tu mascota: +20 XP.")]},
-    {"name": "jugar", "aliases": ["play"], "category": M, "args": "", "nota": "gratis",
+    {"name": "jugar", "aliases": ["play"], "category": M, "args": "", "nota": "+12 XP · cada 2 h",
      "desc": "Juegas con tu mascota activa. Es gratis, le da 12 XP y puedes hacerlo una vez cada 2 horas.",
      "usos": [uso("jugar", "Juegas con tu mascota: +12 XP.")]},
-    {"name": "acariciar", "aliases": ["acaricia", "caricia"], "category": M, "args": "", "nota": "gratis",
+    {"name": "acariciar", "aliases": ["acaricia", "caricia"], "category": M, "args": "", "nota": "+5 XP · cada 1 h",
      "desc": "Acaricias a tu mascota activa. Es gratis, le da 5 XP y puedes hacerlo una vez cada hora. "
              "Los niveles se logran con 100, 300, 700 y 1.500 XP; sus habilidades se abren en los niveles 1, 3 y 5.",
      "usos": [uso("acariciar", "Acaricias a tu mascota: +5 XP.")]},

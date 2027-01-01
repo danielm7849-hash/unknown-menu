@@ -939,7 +939,7 @@
       ],
       "category": "mascotas",
       "args": "",
-      "nota": "50 Momentum",
+      "nota": "50 Momentum · +20 XP",
       "desc": "Le das de comer a tu mascota activa. Cuesta 50 Momentum (van al banco del chat), le da 20 XP y puedes hacerlo una vez cada 4 horas. Es lo que más XP da.",
       "usos": [
         {
@@ -955,7 +955,7 @@
       ],
       "category": "mascotas",
       "args": "",
-      "nota": "gratis",
+      "nota": "+12 XP · cada 2 h",
       "desc": "Juegas con tu mascota activa. Es gratis, le da 12 XP y puedes hacerlo una vez cada 2 horas.",
       "usos": [
         {
@@ -972,7 +972,7 @@
       ],
       "category": "mascotas",
       "args": "",
-      "nota": "gratis",
+      "nota": "+5 XP · cada 1 h",
       "desc": "Acaricias a tu mascota activa. Es gratis, le da 5 XP y puedes hacerlo una vez cada hora. Los niveles se logran con 100, 300, 700 y 1.500 XP; sus habilidades se abren en los niveles 1, 3 y 5.",
       "usos": [
         {
