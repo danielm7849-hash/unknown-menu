@@ -249,6 +249,13 @@ COMANDOS = [
      "usos": [uso("coinflip", "Apuestas 100 a cara.", "cara 100"),
               uso("coinflip", "Apuestas 200 a sello.", "sello 200"),
               uso("coinflip", "Apuestas todo lo que tengas (máximo 1.000).", "cara todo")]},
+    {"name": "dados", "aliases": ["dado", "dice"], "category": E, "args": "<apuesta>", "nota": "casino",
+     "desc": "Tiras dos dados contra los del bot. Gana la suma más alta y cobras lo que apostaste; si pierdes, lo pierdes. "
+             "Si empatan, recuperas la mitad. Si sacas doble seis y ganas, el premio es doble. Apuestas de 50 a 1.000 Momentum "
+             "y puedes tirar una vez cada 20 segundos. El banco del chat es la casa: paga los premios y se queda con lo que se pierde. "
+             "Con 'todo' apuestas lo que tengas (hasta 1.000). No puedes apostar con una deuda vencida.",
+     "usos": [uso("dados", "Apuestas 100 Momentum a los dados.", "100"),
+              uso("dados", "Apuestas todo lo que tengas (máximo 1.000).", "todo")]},
     {"name": "dar", "aliases": ["transferir", "enviar"], "category": E, "args": "@usuario <cantidad>", "nota": "5% de impuesto",
      "desc": "Le das Momentum a alguien del chat. El banco se queda con un 5% de impuesto y la otra persona recibe el resto. "
              "Mínimo 10 Momentum y hasta 5.000 por día. No puedes darte a ti mismo ni dar si tienes una deuda vencida. 🐾 La Araña sube el límite diario, baja el impuesto a 1% y quien la tiene recibe sin impuesto.",

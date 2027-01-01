@@ -684,6 +684,29 @@
       ]
     },
     {
+      "name": "dados",
+      "aliases": [
+        "dado",
+        "dice"
+      ],
+      "category": "economia",
+      "args": "<apuesta>",
+      "nota": "casino",
+      "desc": "Tiras dos dados contra los del bot. Gana la suma más alta y cobras lo que apostaste; si pierdes, lo pierdes. Si empatan, recuperas la mitad. Si sacas doble seis y ganas, el premio es doble. Apuestas de 50 a 1.000 Momentum y puedes tirar una vez cada 20 segundos. El banco del chat es la casa: paga los premios y se queda con lo que se pierde. Con 'todo' apuestas lo que tengas (hasta 1.000). No puedes apostar con una deuda vencida.",
+      "usos": [
+        {
+          "c": "dados",
+          "t": "Apuestas 100 Momentum a los dados.",
+          "a": "100"
+        },
+        {
+          "c": "dados",
+          "t": "Apuestas todo lo que tengas (máximo 1.000).",
+          "a": "todo"
+        }
+      ]
+    },
+    {
       "name": "dar",
       "aliases": [
         "transferir",
