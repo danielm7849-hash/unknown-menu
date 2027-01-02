@@ -16,6 +16,7 @@ CATEGORIAS = [
     ("grupo", "Grupo"),
     ("diversion", "Diversión"),
     ("economia", "Economía"),
+    ("perfil", "Perfil"),
     ("mascotas", "Mascotas"),
     ("instagram", "Instagram"),
     ("reacciones", "Reacciones"),
@@ -28,6 +29,7 @@ R = "reacciones"
 E = "economia"
 I = "instagram"
 M = "mascotas"
+P = "perfil"
 
 
 def uso(c, t, a=None):
@@ -234,7 +236,7 @@ COMANDOS = [
              "y el banco del chat también gana. Puedes pescar cada 45 minutos con la caña de madera (gratis); las cañas de la tienda esperan menos, "
              "sacan menos basura y pagan más, pero se rompen con el uso. Se anota para .top pescar y .top legendarios.",
      "usos": [uso("pescar", "Lanzas la caña con la que tengas equipada.")]},
-    {"name": "cana", "aliases": ["canas", "rod", "equipar"], "category": E, "args": "[número | nombre]", "nota": "equipar caña",
+    {"name": "cana", "aliases": ["canas", "rod"], "category": E, "args": "[número | nombre]", "nota": "equipar caña",
      "desc": "Ves tus cañas con los usos que les quedan y cuál tienes equipada. Con el número o el nombre equipas otra (solo las que ya compraste). "
              "La de madera viene gratis y no se rompe; las demás se rompen al gastar sus usos y hay que comprarlas de nuevo. "
              "Si se rompe la que llevas puesta, el bot pone la de madera.",
@@ -299,9 +301,41 @@ COMANDOS = [
     {"name": "estilo", "aliases": ["estilos", "style"], "category": E, "args": "[número]", "nota": "tarjeta de saldo",
      "desc": "Elige con qué estilo se ve tu tarjeta de .saldo. Solo sirven los estilos que ya compraste "
              "(el Predeterminado es gratis). Sin número te muestra cuáles tienes y cuál está activo. "
-             "Tu estilo te sigue a todos los grupos.",
+             "Los estilos de tarjeta se compran y se usan en cada grupo por separado.",
      "usos": [uso("estilo", "Ves tus estilos y el que tienes puesto."),
               uso("estilo", "Pones ese estilo en tu tarjeta.", "2")]},
+
+    # ── Perfil (global: insignias, estilo, bio y título te siguen a todos los grupos) ──
+    {"name": "perfil", "aliases": ["profile"], "category": P, "args": "[@usuario]", "nota": "tarjeta",
+     "desc": "Tu tarjeta de perfil: foto, nombre, título, bio, nivel y XP, Momentum, puesto, racha, mensajes, mascota, pareja, "
+             "cumpleaños, caña y hasta 6 insignias. Las insignias, el estilo, la bio y el título son tuyos en todos los grupos; "
+             "el nivel, el saldo, el puesto, la racha, la mascota y la pareja son del grupo donde lo pides. Con @usuario ves el de otra persona.",
+     "usos": [uso("perfil", "Ves tu perfil."), uso("perfil", "Ves el perfil de esa persona.", "@usuario")]},
+    {"name": "insignias", "aliases": ["insignia", "badges", "badge", "medallas"], "category": P, "args": "[página | @usuario | nombre]", "nota": "42 insignias",
+     "desc": "Muestra las 42 insignias en dos páginas: las que ganaste a color y las que faltan en gris con candado. Hay comunes, raras, épicas, "
+             "legendarias y una secreta. Cuando desbloqueas una, el bot lo avisa en el chat. Con un nombre ves qué pide y cuánto llevas "
+             "(por ejemplo 642/1.000). Lo que cuenta se suma en todos los grupos.",
+     "usos": [uso("insignias", "Ves la página 1."), uso("insignias", "Ves la página 2.", "2"),
+              uso("insignias", "Ves qué pide esa insignia y tu progreso.", "Conversador"),
+              uso("insignias", "Ves las insignias de esa persona.", "@usuario")]},
+    {"name": "equipar", "aliases": [], "category": P, "args": "badge <nombres>", "nota": "6 en el perfil",
+     "desc": "Elige cuáles de tus insignias aparecen en tu perfil (hasta 6, separadas por coma). Sin elegir, el bot pone las más raras que tengas. "
+             "Con .equipar badge auto vuelves a la elección automática. (.equipar caña sirve para la caña de pescar.)",
+     "usos": [uso("equipar", "Pones esas insignias en tu perfil.", "badge Conversador, Asesino, Rico"),
+              uso("equipar", "Vuelves a las insignias automáticas.", "badge auto")]},
+    {"name": "bio", "aliases": [], "category": P, "args": "<texto>", "nota": "110 letras",
+     "desc": "Escribe la descripción que sale en tu perfil (máximo 110 letras, en todos los grupos). Sin texto ves la actual; con 'borrar' la quitas.",
+     "usos": [uso("bio", "Guardas tu bio.", "Caminando entre sombras"), uso("bio", "La borras.", "borrar")]},
+    {"name": "titulo", "aliases": ["title"], "category": P, "args": "[nombre]", "nota": "de tus insignias",
+     "desc": "Elige el título que sale bajo tu nombre en el perfil. Empiezas con «Sombra errante» y cada insignia que ganas te da su nombre como título. "
+             "Sin nombre ves cuáles tienes.",
+     "usos": [uso("titulo", "Ves tus títulos."), uso("titulo", "Te pones ese título.", "Conversador")]},
+    {"name": "tema", "aliases": ["temas", "theme"], "category": P, "args": "[nombre o número]", "nota": "estilo de perfil",
+     "desc": "Cambia cómo se ve tu perfil. Hay 12 estilos a la venta (de 2.500 a 20.000 Momentum, se paga con el saldo del grupo donde compras) "
+             "y 3 exclusivos que no se compran: Reliquia (se gana con «¿Es este el final?»), Fundador y Fundador II (los da el dueño). "
+             "Lo que compras es tuyo para siempre y en todos los grupos. Es distinto de .estilo, que es la tarjeta de saldo.",
+     "usos": [uso("tema", "Ves todos los estilos, cuáles tienes y cuánto cuestan."),
+              uso("tema", "Compras o te pones ese estilo.", "Sakura nocturna")]},
 
     # ── Instagram (acciones en la cuenta del bot) ──
     {"name": "nota", "aliases": ["note"], "category": I, "args": "<texto>", "nota": "60 letras",
